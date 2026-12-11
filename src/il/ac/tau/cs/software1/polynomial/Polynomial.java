@@ -5,13 +5,15 @@ package il.ac.tau.cs.software1.polynomial;
  */
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
-
+	private double[] pol;
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		pol = new double[1];
+		pol[0] = 0;
+		
+		
 	}
 
 	/*
@@ -22,7 +24,13 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		pol = new double[coefficients.length];
+		for (int i=0; i < coefficients.length; i++)
+		{
+			pol[i] = coefficients[i];
+		}
+
+
 	}
 
 	/*
@@ -30,7 +38,14 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
+		
+		for (int i = pol.length -1; i>=0; i--)
+		{
+			if (pol[i] != 0)
+			{
+				return i;
+			}
+		}
 		return 0;
 	}
 
@@ -41,8 +56,15 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+
+		if (n >= pol.length)
+		{
+			return 0.0;
+		}
+
+		return pol[n];
+
+
 	}
 
 	/*
@@ -52,7 +74,24 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+
+		if (n >= pol.length)
+		{
+			double[] new_arr =  new double[n + 1];
+
+			for (int i=0; i < pol.length; i++)
+			{
+				new_arr[i] = pol[i];
+			}
+			new_arr[n] = c;
+			pol = new_arr;
+		}
+
+		else
+		{
+			pol[n] = c;
+
+		}
 	}
 
 	/*
