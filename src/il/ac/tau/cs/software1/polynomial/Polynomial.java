@@ -100,7 +100,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		int max = Math.max(getDegree(), polynomial.getDegree());
+		int max = Math.max(getDegree(), polynomial.getDegree()) + 1;
 		double[] new_pol = new double[max];
 
 
@@ -131,8 +131,12 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double sum = 0;
+		for (int i=0; i < pol.length; i++)
+		{
+			sum += pol[i] * Math.pow(x, i);
+		}
+		return sum;
 	}
 
 	/*
