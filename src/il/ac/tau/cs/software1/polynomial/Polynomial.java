@@ -100,8 +100,16 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int max = Math.max(getDegree(), polynomial.getDegree());
+		double[] new_pol = new double[max];
+
+
+		for (int i=0; i < max; i++)
+		{
+			new_pol[i] = getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		Polynomial return_pol =  new Polynomial(new_pol);
+		return return_pol;
 	}
 
 	/*
@@ -110,8 +118,13 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] new_arr = new double[pol.length];
+		for (int i=0; i< pol.length; i++)
+		{
+			new_arr[i] = a * pol[i];
+		}
+		Polynomial new_pol = new Polynomial(new_arr);
+		return new_pol;
 	}
 
 	/*
