@@ -147,8 +147,18 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (pol.length ==1)
+		{
+			return new Polynomial();
+		}
+		double[] der_arr = new double[pol.length -1];
+
+		for (int i=0; i < der_arr.length; i++)
+		{
+			der_arr[i] = pol[i+1] * (i+1);
+		}
+		Polynomial der = new Polynomial(der_arr);
+		return der;
 	}
 
 	/*
@@ -157,7 +167,15 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial first_der = getFirstDerivation();
+		if (first_der.computePolynomial(x)==0)
+		{
+			Polynomial second_der = first_der.getFirstDerivation();
+			if (second_der.computePolynomial(x) != 0 )
+			{
+				return  true;
+			}
+		}
+			return false;
 	}
 }
